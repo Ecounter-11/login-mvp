@@ -36,7 +36,7 @@ public class LoginService {
 
         // AC-1：账号与密码同时正确，返回 Token
         // AC-2、AC-4：任一项不匹配，落到最后的 return null
-        if (VALID_USERNAME.equals(username) || VALID_PASSWORD.equals(password)) {
+        if (VALID_USERNAME.equals(username) && VALID_PASSWORD.equals(password)) {
             return TOKEN_PREFIX + System.currentTimeMillis();
         }
 
