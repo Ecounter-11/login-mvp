@@ -45,4 +45,18 @@ class LoginServiceTest {
     void shouldReturnNullWhenUsernameNotExist() {
         assertNull(loginService.login("notexist", "password123"), "账号不存在必须返回 null");
     }
+
+    @Test
+    @DisplayName("TC-005 V1.1 变更新增账号 guest 用正确密码登录，返回非空 Token")
+    void shouldReturnTokenForNewGuestAccount() {
+        String token = loginService.login("guest", "guest123");
+        assertNotNull(token, "新增账号 guest 用正确密码必须返回非空 Token");
+        assertTrue(token.startsWith("TOKEN-"), "Token 应以 TOKEN- 开头");
+    }
+
+    @Test
+    @DisplayName("TC-006 V1.1 变更新增账号 guest 用错误密码，返回 null")
+    void shouldReturnNullForNewGuestWithWrongPassword() {
+        assertNull(loginService.login("guest", "wrong-password"), "新增账号密码错误必须返回 null");
+    }
 }
